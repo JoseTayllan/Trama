@@ -5,7 +5,77 @@
              xmlns:knowledge="using:Trama.Application.Knowledge"
              x:Class="Trama.Desktop.Views.LibraryWorkspaceView"
              x:Name="WorkspaceRoot" x:DataType="vm:LibraryViewModel">
+  <UserControl.Resources>
+    <views:OverviewEditAgeConverter x:Key="OverviewEditAge" />
+    <StreamGeometry x:Key="OverviewFolder">M2,5 H9 L11,7 H22 V20 H2 Z</StreamGeometry>
+    <StreamGeometry x:Key="OverviewBook">M6,3 H21 V21 H6 Z M3,7 H8 M3,12 H8 M3,17 H8 M11,3 V21</StreamGeometry>
+    <StreamGeometry x:Key="OverviewPage">M5,2 H14 L20,8 V22 H5 Z M14,2 V8 H20 M8,12 H17 M8,16 H17</StreamGeometry>
+    <StreamGeometry x:Key="OverviewStack">M2,8 L12,3 L22,8 L12,13 Z M2,12 L12,17 L22,12 M2,16 L12,21 L22,16</StreamGeometry>
+    <StreamGeometry x:Key="OverviewTag">M3,11 L11,3 H21 V13 L13,21 Z M16,8 H17</StreamGeometry>
+    <StreamGeometry x:Key="OverviewRefresh">M20,7 V2 M20,7 H15 M20,7 A9,9 0 1 0 21,14</StreamGeometry>
+  </UserControl.Resources>
   <UserControl.Styles>
+    <Style Selector="Border.overview-icon">
+      <Setter Property="Background" Value="{DynamicResource TramaAccentSoftBrush}" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="8" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.overview-glyph">
+      <Setter Property="Stroke" Value="{DynamicResource TramaAccentBrush}" />
+      <Setter Property="StrokeThickness" Value="1.6" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+    <Style Selector="Button.overview-outline">
+      <Setter Property="Background" Value="{DynamicResource TramaWindowBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TramaBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="13,10" />
+    </Style>
+    <Style Selector="Border.overview-divider">
+      <Setter Property="BorderBrush" Value="{DynamicResource TramaBorderBrush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="Border.overview-card">
+      <Setter Property="Background" Value="{DynamicResource TramaSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TramaBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="18" />
+    </Style>
+    <Style Selector="Border.overview-metric">
+      <Setter Property="Background" Value="{DynamicResource TramaSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TramaBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="14" />
+      <Setter Property="Margin" Value="5" />
+    </Style>
+    <Style Selector="TextBlock.overview-number">
+      <Setter Property="Foreground" Value="{DynamicResource TramaTextBrush}" />
+      <Setter Property="FontSize" Value="28" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.overview-caption">
+      <Setter Property="Foreground" Value="{DynamicResource TramaMutedBrush}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.overview-heading">
+      <Setter Property="Foreground" Value="{DynamicResource TramaTextBrush}" />
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.overview-row">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
     <Style Selector="Expander.sidebar-create">
       <Setter Property="Padding" Value="0,6,34,6" />
       <Setter Property="Template">
@@ -185,9 +255,17 @@
     <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*" Margin="28,16,24,0">
       <Border x:Name="PageContextTrail" Padding="0,4,0,16" Margin="0,0,0,18"
               BorderBrush="{DynamicResource TramaBorderBrush}" BorderThickness="0,0,0,1">
-        <Grid ColumnDefinitions="Auto,*,Auto">
-          <Button x:Name="ToggleLibraryButton" Content="Acervo" Classes="notebook-tool" Focusable="False" Click="ToggleLibraryClicked" ToolTip.Tip="Abrir ou recolher acervo" VerticalAlignment="Center" Margin="0,0,12,0" />
-          <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+          <Button x:Name="ReturnToLibraryOverviewButton" Content="‹ Voltar ao painel" Click="ShowOverviewClicked"
+                  Classes="notebook-tool overview-outline" AutomationProperties.Name="Voltar ao painel do acervo"
+                  ToolTip.Tip="Abrir a visão geral do acervo" IsEnabled="{Binding CanNavigate}"
+                  VerticalAlignment="Center" HorizontalAlignment="Left"
+                  IsVisible="{Binding CanReturnToOverview}" Margin="0,0,12,0" />
+          <Button Grid.Column="1" x:Name="ToggleLibraryButton" Content="Mostrar lateral" Classes="notebook-tool"
+                  Focusable="False" Click="ToggleLibraryClicked" ToolTip.Tip="Mostrar ou ocultar a navegação lateral"
+                  VerticalAlignment="Center" Margin="0,0,12,0" />
+          <WrapPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                     IsVisible="{Binding !IsOverviewVisible}">
             <StackPanel Width="110" Spacing="5" Margin="0,4,14,4">
               <TextBlock x:Name="SpaceContextHeading" Text="ESPAÇO" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource TramaSubtleBrush}" />
               <TextBlock x:Name="CurrentSpaceLabel" Text="{Binding ContextSpaceTitle}" ToolTip.Tip="{Binding ContextSpaceTitle}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TramaMutedBrush}" FontSize="12" />
@@ -201,7 +279,7 @@
               <TextBlock x:Name="CurrentPageLabel" Text="{Binding ContextPageTitle}" ToolTip.Tip="{Binding ContextPageTitle}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TramaAccentBrush}" FontSize="12" FontWeight="SemiBold" />
             </StackPanel>
           </WrapPanel>
-          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" IsVisible="{Binding !IsOverviewVisible}">
             <Border Background="{DynamicResource TramaRaisedBrush}" CornerRadius="8" Padding="12,8">
               <StackPanel>
                 <TextBlock Text="Em andamento" IsVisible="{Binding Editor.IsBusy}" Foreground="{DynamicResource TramaMutedBrush}" FontSize="11" />
@@ -212,7 +290,7 @@
               </StackPanel>
             </Border>
             <Button x:Name="HeaderSavePageButton" Content="Salvar" Classes="trama-primary" Command="{Binding Editor.SaveCommand}"
-                    IsVisible="{Binding CanShowEditor}" Padding="22,9" ToolTip.Tip="{Binding Editor.SaveModeLabel}" />
+                    IsVisible="{Binding IsPageEditorVisible}" Padding="22,9" ToolTip.Tip="{Binding Editor.SaveModeLabel}" />
           </StackPanel>
         </Grid>
       </Border>
@@ -231,7 +309,185 @@
           </ListBox>
         </Grid>
       </Border>
-      <Border Grid.Row="2" IsEnabled="{Binding CanEdit}" IsVisible="{Binding CanShowEditor}">
+      <ScrollViewer Grid.Row="2" x:Name="LibraryOverviewScroll" IsVisible="{Binding IsOverviewVisible}"
+                    HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,6,20" Spacing="16">
+          <Border CornerRadius="14" ClipToBounds="True">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,85%">
+                <GradientStop Color="{DynamicResource TramaColorWindow}" Offset="0" />
+                <GradientStop Color="{DynamicResource TramaColorSurface}" Offset="0.65" />
+                <GradientStop Color="{DynamicResource TramaColorAccentSoft}" Offset="1" />
+              </LinearGradientBrush>
+            </Border.Background>
+            <Grid MinHeight="158">
+              <Viewbox x:Name="OverviewArtwork" Width="420" Height="160" HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Margin="0,0,12,0" IsHitTestVisible="False" Opacity="0.78">
+                <Canvas Width="420" Height="160">
+                  <Path Stroke="{DynamicResource TramaAccentBrush}" Opacity="0.35" StrokeThickness="1"
+                        Data="M0,123 C86,151 132,31 209,63 S323,143 420,63 M0,136 C90,153 129,44 209,71 S321,154 420,78 M31,142 C110,149 145,57 216,83 S323,157 420,93" />
+                  <Path Fill="{DynamicResource TramaRaisedBrush}" Stroke="{DynamicResource TramaMutedBrush}" StrokeThickness="1"
+                        Data="M272,91 L339,42 L401,61 L330,114 Z M292,116 L350,65 L403,90 L344,136 Z" />
+                  <Path Stroke="{DynamicResource TramaMutedBrush}" StrokeThickness="1" Opacity="0.55"
+                        Data="M344,54 L377,64 M336,61 L369,71 M353,79 L385,94 M346,87 L378,101 M338,95 L370,109" />
+                  <Path Fill="{DynamicResource TramaInputBrush}" Stroke="{DynamicResource TramaAccentBrush}" StrokeThickness="1.3"
+                        Data="M134,103 L217,44 L316,65 L236,126 L134,112 Z M134,103 L236,119 L316,65" />
+                  <Path Fill="{DynamicResource TramaAccentSoftBrush}" Stroke="{DynamicResource TramaAccentBrush}" StrokeThickness="1.5"
+                        Data="M155,84 L230,20 Q235,16 242,18 L322,39 Q330,42 324,49 L254,110 Q249,114 241,113 L157,96 Z" />
+                  <Path Stroke="{DynamicResource TramaAccentBrush}" StrokeThickness="1" Opacity="0.65"
+                        Data="M155,84 L242,105 Q247,106 253,101 L324,42 M172,89 L172,100 M302,33 L224,104" />
+                  <Path Stroke="{DynamicResource TramaAccentBrush}" StrokeThickness="1.4" StrokeLineCap="Round"
+                        Data="M217,53 L237,58 L223,73 M211,58 L242,66 M209,63 L238,70 M237,55 L221,77 M242,58 L226,79" />
+                </Canvas>
+              </Viewbox>
+              <StackPanel Margin="20,16" Spacing="7" VerticalAlignment="Center">
+                <TextBlock Text="Cadernos / Visão geral" Classes="overview-caption" Foreground="{DynamicResource TramaAccentBrush}" />
+                <TextBlock Text="Visão geral do acervo" Foreground="{DynamicResource TramaTextBrush}"
+                           FontSize="32" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <WrapPanel Margin="0,5,0,0">
+                  <Button Content="+ Nova página" Classes="trama-primary" Command="{Binding NewPageCommand}" Margin="0,0,8,4" />
+                  <Button x:Name="LibraryOverviewRefreshButton" Classes="notebook-tool overview-outline"
+                          Click="RefreshOverviewClicked" IsEnabled="{Binding CanNavigate}" Margin="0,0,0,4">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <Path Classes="overview-glyph" Data="{StaticResource OverviewRefresh}" />
+                      <TextBlock Text="Atualizar" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                </WrapPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <TextBlock Text="Carregando o acervo…" IsVisible="{Binding IsOverviewLoading}" Classes="overview-caption" />
+          <TextBlock Text="Não foi possível atualizar o acervo. Use Atualizar para tentar novamente."
+                     IsVisible="{Binding HasOverviewError}" Classes="overview-caption" Foreground="{DynamicResource TramaErrorBrush}" />
+          <StackPanel IsVisible="{Binding HasOverviewSnapshot}" Spacing="12">
+            <UniformGrid x:Name="OverviewMetrics" Columns="4" Margin="-5">
+              <Border Classes="overview-metric">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                  <Border Classes="overview-icon"><Path Classes="overview-glyph" Data="{StaticResource OverviewFolder}" /></Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Overview.SpaceCount}" Classes="overview-number" />
+                    <TextBlock Text="Espaços" Classes="overview-caption" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Classes="overview-metric">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                  <Border Classes="overview-icon"><Path Classes="overview-glyph" Data="{StaticResource OverviewBook}" Stroke="{DynamicResource TramaProseForegroundVioletBrush}" /></Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Overview.NotebookCount}" Classes="overview-number" />
+                    <TextBlock Text="Cadernos" Classes="overview-caption" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Classes="overview-metric">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                  <Border Classes="overview-icon"><Path Classes="overview-glyph" Data="{StaticResource OverviewPage}" /></Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Overview.PageCount}" Classes="overview-number" />
+                    <TextBlock Text="Páginas" Classes="overview-caption" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Classes="overview-metric" Padding="0">
+                <Button x:Name="LibraryOverviewUnfiledButton" Click="OverviewUnfiledClicked" IsEnabled="{Binding CanNavigate}"
+                        AutomationProperties.Name="Não organizadas" Classes="notebook-tool" Padding="14" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Center">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border Classes="overview-icon"><Path Classes="overview-glyph" Data="{StaticResource OverviewStack}" Stroke="{DynamicResource TramaProseForegroundAmberBrush}" /></Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Overview.UnfiledPageCount}" Classes="overview-number" />
+                      <TextBlock Text="Não organizadas" Classes="overview-caption" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="›" Classes="overview-caption" FontSize="19" VerticalAlignment="Center" />
+                  </Grid>
+                </Button>
+              </Border>
+            </UniformGrid>
+            <Grid x:Name="OverviewSections" ColumnDefinitions="1.6*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="14">
+              <Border x:Name="OverviewActivity" Grid.RowSpan="2" Classes="overview-card">
+                <StackPanel Spacing="9">
+                  <StackPanel Orientation="Horizontal" Spacing="10"><Path Classes="overview-glyph" Data="{StaticResource OverviewPage}" /><TextBlock Text="Edições recentes" Classes="overview-heading" /></StackPanel>
+                  <TextBlock Text="Nenhuma edição recente." Classes="overview-caption" IsVisible="{Binding HasNoOverviewRecentPages}" />
+                  <ItemsControl ItemsSource="{Binding OverviewRecentPages}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="knowledge:RecentPage">
+                        <Border Classes="overview-divider">
+                          <Button x:Name="LibraryOverviewRecentPageButton" Tag="{Binding Page.PageId}" Click="OverviewPageClicked"
+                                  Classes="notebook-tool overview-row" ToolTip.Tip="{Binding Page.Title}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="11">
+                              <Border Classes="overview-icon"><Path Classes="overview-glyph" Data="{StaticResource OverviewPage}" /></Border>
+                              <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Page.Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Page.LocationLabel}" Classes="overview-caption" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                              </StackPanel>
+                              <TextBlock Grid.Column="2" Text="{Binding EditedAt, Converter={StaticResource OverviewEditAge}}"
+                                         ToolTip.Tip="{Binding EditedAt.LocalDateTime, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}"
+                                         Classes="overview-caption" VerticalAlignment="Center" />
+                              <TextBlock Grid.Column="3" Text="›" Foreground="{DynamicResource TramaMutedBrush}" FontSize="20" VerticalAlignment="Center" />
+                            </Grid>
+                          </Button>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+              <Border x:Name="OverviewSpaces" Grid.Column="1" Classes="overview-card" VerticalAlignment="Top">
+                <StackPanel Spacing="9">
+                  <StackPanel Orientation="Horizontal" Spacing="10"><Path Classes="overview-glyph" Data="{StaticResource OverviewFolder}" /><TextBlock Text="Seus espaços" Classes="overview-heading" /></StackPanel>
+                  <TextBlock Text="Nenhum espaço cadastrado." Classes="overview-caption" IsVisible="{Binding HasNoOverviewSpaces}" />
+                  <ItemsControl ItemsSource="{Binding Overview.Spaces}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="knowledge:LibrarySpaceOverview">
+                        <Border Classes="overview-divider">
+                          <Button x:Name="LibraryOverviewSpaceButton" Tag="{Binding Space.Id}" Click="OverviewSpaceClicked"
+                                  Classes="notebook-tool overview-row" ToolTip.Tip="{Binding Space.Title}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                              <Path Classes="overview-glyph" Data="{StaticResource OverviewFolder}" />
+                              <TextBlock Grid.Column="1" Text="{Binding Space.Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" />
+                              <TextBlock Grid.Column="2" Text="{Binding NotebookCount, StringFormat='{}{0} cad.'}" Classes="overview-caption" />
+                              <TextBlock Grid.Column="3" Text="{Binding PageCount, StringFormat='{}{0} pág.'}" Classes="overview-caption" />
+                            </Grid>
+                          </Button>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+              <Border x:Name="OverviewTags" Grid.Column="1" Grid.Row="1" Classes="overview-card" VerticalAlignment="Top">
+                <StackPanel Spacing="9">
+                  <StackPanel Orientation="Horizontal" Spacing="10"><Path Classes="overview-glyph" Data="{StaticResource OverviewTag}" /><TextBlock Text="Tags mais usadas" Classes="overview-heading" /></StackPanel>
+                  <TextBlock Text="Nenhuma tag em uso." Classes="overview-caption" IsVisible="{Binding HasNoOverviewTags}" />
+                  <ItemsControl ItemsSource="{Binding Overview.TopTags}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="knowledge:LibraryTagUsage">
+                        <Border Classes="overview-divider">
+                          <Button x:Name="LibraryOverviewTagButton" Tag="{Binding Tag}" Click="OverviewTagClicked"
+                                  Classes="notebook-tool overview-row" Padding="10,4" Margin="0" ToolTip.Tip="{Binding Tag}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                              <Border HorizontalAlignment="Left" MaxWidth="250" Padding="8,3" CornerRadius="7" BorderThickness="1"
+                                      BorderBrush="{DynamicResource TramaNotebookMarginBrush}" Background="{DynamicResource TramaAccentSoftBrush}">
+                                <Grid ColumnDefinitions="Auto,*">
+                                  <TextBlock Text="#" Foreground="{DynamicResource TramaAccentBrush}" />
+                                  <TextBlock Grid.Column="1" Text="{Binding Tag}" TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                              </Border>
+                              <TextBlock Grid.Column="1" Text="{Binding PageCount}" Classes="overview-caption" VerticalAlignment="Center" />
+                            </Grid>
+                          </Button>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+      <Border Grid.Row="2" IsEnabled="{Binding CanEdit}" IsVisible="{Binding IsPageEditorVisible}">
         <views:NotebookEditorView x:Name="CurrentPageEditor" DataContext="{Binding Editor}" UseHostHeader="True"
              SectionCaption="{Binding #WorkspaceRoot.((vm:LibraryViewModel)DataContext).ContextNotebookTitle}"
              TagSummary="{Binding #WorkspaceRoot.((vm:LibraryViewModel)DataContext).TagsSummary}" />

@@ -19,6 +19,7 @@ public sealed partial class LibraryWorkspaceView : UserControl
     public LibraryWorkspaceView()
     {
         InitializeComponent();
+        ConfigureOverview();
         SizeChanged += (_, _) =>
         {
             if (Bounds.Width <= 0) return;
@@ -35,7 +36,7 @@ public sealed partial class LibraryWorkspaceView : UserControl
     {
         LibrarySidebar.IsVisible = visible;
         WorkspaceLayout.ColumnDefinitions[0].Width = new GridLength(visible ? 260 : 0);
-        ToggleLibraryButton.Content = visible ? "Recolher acervo" : "Acervo";
+        ToggleLibraryButton.Content = visible ? "Ocultar lateral" : "Mostrar lateral";
     }
 
     public LibraryWorkspaceView(LibraryViewModel viewModel) : this() => DataContext = viewModel;

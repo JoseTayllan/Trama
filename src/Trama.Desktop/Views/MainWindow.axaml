@@ -92,7 +92,7 @@
             <StackPanel Orientation="Horizontal" Spacing="10"><Path Classes="home-icon" Data="{StaticResource HomeIcon}" /><TextBlock Text="Início" VerticalAlignment="Center" /></StackPanel>
           </Button>
           <Button x:Name="NotebooksNavigationButton" Classes="module-nav" Classes.module-active="{Binding IsNotebooksActive}"
-                  Command="{Binding ShowNotebooksCommand}" ToolTip.Tip="Retomar o acervo sem fechar sua página" AutomationProperties.Name="Cadernos">
+                  Command="{Binding ShowNotebooksCommand}" ToolTip.Tip="Retomar Cadernos. Para a visão geral, use Voltar ao painel." AutomationProperties.Name="Cadernos">
             <StackPanel Orientation="Horizontal" Spacing="10"><Path Classes="home-icon" Data="{StaticResource NotebookIcon}" /><TextBlock Text="Cadernos" VerticalAlignment="Center" /></StackPanel>
           </Button>
           <Button x:Name="AgendaNavigationButton" Classes="module-nav" Classes.module-active="{Binding IsAgendaActive}" Command="{Binding ShowAgendaCommand}"

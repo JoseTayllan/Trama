@@ -141,6 +141,7 @@ public sealed partial class LibraryViewModel : ObservableObject, IDisposable
             SetProperty(ref _editor, value);
             _editor.PropertyChanged += EditorChanged;
             CurrentPageTags = Array.Empty<string>();
+            SetOverviewSelected(false);
             NotifySelectionChanged();
         }
     }
@@ -314,10 +315,14 @@ public sealed partial class LibraryViewModel : ObservableObject, IDisposable
         }
     }
 
-    public Task<bool> SelectSpaceAsync(Guid id) => NavigateAsync(async () =>
+    public Task<bool> SelectSpaceAsync(Guid id) => SelectSpaceAsync(id, refreshSpaces: false);
+
+    private Task<bool> SelectSpaceAsync(Guid id, bool refreshSpaces) => NavigateAsync(async () =>
     {
-        if (!_spaces.Any(space => space.Id == id)) return false;
+        var spaces = refreshSpaces ? await _actions.ListSpacesAsync() : Spaces;
+        if (!spaces.Any(space => space.Id == id)) return false;
         var books = await _actions.ListNotebooksAsync(id);
+        if (refreshSpaces) Replace(_spaces, spaces);
         Replace(_notebooks, books);
         _pages.Clear();
         SelectedSpaceId = id;
@@ -365,7 +370,13 @@ public sealed partial class LibraryViewModel : ObservableObject, IDisposable
         });
     }
 
-    public Task<bool> ShowUnfiledAsync() => NavigateAsync(async () =>
+    public Task<bool> ShowUnfiledAsync() => ShowUnfiledAsync(showOverview: false);
+
+    public Task<bool> ShowOverviewAsync() => HasOverviewAccess
+        ? ShowUnfiledAsync(showOverview: true)
+        : Task.FromResult(false);
+
+    private Task<bool> ShowUnfiledAsync(bool showOverview) => NavigateAsync(async () =>
     {
         var pages = await _actions.ListUnfiledPagesAsync();
         _notebooks.Clear();
@@ -373,7 +384,8 @@ public sealed partial class LibraryViewModel : ObservableObject, IDisposable
         SelectedSpaceId = null;
         SelectedNotebookId = null;
         Editor = CreateEditor(null);
-        Feedback = "Páginas ainda sem caderno.";
+        SetOverviewSelected(showOverview);
+        Feedback = showOverview ? "Visão geral do acervo." : "Páginas ainda sem caderno.";
         return true;
     });
 
@@ -512,6 +524,7 @@ public sealed partial class LibraryViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(ContextNotebookTitle));
         OnPropertyChanged(nameof(ContextPageTitle));
         OnPropertyChanged(nameof(CanShowEditor));
+        OnPropertyChanged(nameof(IsPageEditorVisible));
         NotifyCommands();
     }
 

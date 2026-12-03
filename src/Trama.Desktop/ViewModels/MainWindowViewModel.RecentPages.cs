@@ -65,7 +65,7 @@ public sealed partial class MainWindowViewModel
         else Status = library.Feedback;
     }
 
-    private static string FormatEditAge(DateTimeOffset edited, DateTimeOffset now)
+    internal static string FormatEditAge(DateTimeOffset edited, DateTimeOffset now)
     {
         if (edited.Date == now.Date)
         {

@@ -10,6 +10,8 @@ Os procedimentos de ambiente e distribuição ficam separados na [central de ope
 
 | Ordem | Material | O que estudar |
 | --- | --- | --- |
+| 121 | [Interface do painel do acervo](121-painel-acervo-interface.md) | Entrada em Cadernos, atalhos e adaptação à largura da janela |
+| 120 | [Estado e navegação do painel](120-painel-acervo-navegacao.md) | Atualização dos indicadores, atalhos e proteção de rascunhos |
 | 119 | [Painel do acervo: consulta implementada](119-painel-acervo-consulta-implementada.md) | SQLite somente leitura, transação consistente, agregações e 1.377 testes aprovados |
 | 118 | [Painel do acervo: consulta](118-painel-acervo-consulta-especificacao.md) | Totais, espaços e tags; lixeira, identidades, perfis e TDD antes da interface |
 | 1 | [Arquitetura e fundação](01-arquitetura-e-fundacao.md) | Camadas, MVVM, injeção de dependências, contratos, SQLite e comandos |

@@ -1,6 +1,6 @@
 # Trama · Roadmap
 
-Atualizado em **19/11/2026**. Acompanhe o módulo atual, as entregas disponíveis e os próximos passos.
+Atualizado em **03/12/2026**. Acompanhe o módulo atual, as entregas disponíveis e os próximos passos.
 
 [Abrir painel HTML](roadmap.html) · gerado deste arquivo por `python tools/build_roadmap.py`.
 
@@ -8,18 +8,18 @@ Atualizado em **19/11/2026**. Acompanhe o módulo atual, as entregas disponívei
 
 | Item | Estado |
 | --- | --- |
-| Foco | Painel do acervo · consulta dos indicadores |
-| Última entrega validada no uso | Agenda v1 e checklist final; aceite do responsável em 19/11 |
+| Foco | Painel do acervo · interface |
+| Última entrega validada no uso | Painel do acervo e retorno pela ação Voltar ao painel |
 | Aviso | Em Pendências para revisar, Atual acompanha a tarefa. No fechamento e os totais guardam o registro da semana. |
-| Entrega em revisão | Leitor de indicadores do acervo implementado |
-| Etapa atual | GREEN · primeira implementação para revisão e commit |
-| Resultado novo | 19 casos aprovados passaram intactos; consulta somente leitura registrada no perfil |
-| Última suíte completa | 1.377 aprovados no WSL, com 224 unitários e 1.153 de integração |
-| Última suíte estável | 1.377 aprovados com o leitor de indicadores do acervo |
-| CI | Verify confirmado pelo responsável em 13/11/2026, após a correção da prévia de imagens |
-| Próxima etapa | Revisar e commitar esta implementação; depois especificar estado/navegação e interface do painel. |
-| Referência principal | [Consulta do painel implementada](docs/estudos/119-painel-acervo-consulta-implementada.md) |
-| Relatório atual | [Indicadores do acervo: GREEN](docs/reviews/143-library-overview-storage-green.md) |
+| Entrega em revisão | Painel do acervo validado e pronto para commit |
+| Etapa atual | Commit e push pelo responsável |
+| Resultado novo | A validação visual foi confirmada. Os 1.395 testes passaram no WSL. |
+| Última suíte completa | 1.395 aprovados no WSL, com 224 unitários e 1.171 de integração |
+| Última suíte estável | 1.395 aprovados com o painel do acervo |
+| CI | Commit do leitor de indicadores validado e Verify aprovado pelo responsável em 25/11 |
+| Próxima etapa | Fazer o commit e push do painel e conferir o Verify. |
+| Referência principal | [Interface do painel do acervo](docs/estudos/121-painel-acervo-interface.md) |
+| Relatório atual | [Interface do acervo](docs/reviews/148-library-overview-visual-refinement.md) |
 
 Aceite em 19/11: o responsável confirmou “validado” após o checklist final da Agenda. O commit 2 já havia sido confirmado; esse aceite não é tratado como nova confirmação de push/Verify. O desenvolvimento segue com o painel do acervo.
 
@@ -29,12 +29,34 @@ A Agenda diária, semanal e a retrospectiva estão implementadas, incluindo refl
 
 | Ordem | Entrega | Estado | Critério para encerrar |
 | --- | --- | --- | --- |
-| 1 | Consulta dos indicadores | Implementado · em revisão | Totais globais, espaços e cinco tags; excluir lixeira; preservar perfis e dados |
-| 2 | Estado e navegação | A iniciar | Carregar/atualizar sem perder rascunhos; abrir espaços, páginas e busca por tag |
-| 3 | Interface do painel | A iniciar | Seguir o protótipo, hierarquia clara e janela compacta; preservar Não organizadas |
-| 4 | Validação e aceite | A iniciar | Testes, uso Windows/WSL, diff e aceite; um commit por implementação pelo responsável |
+| 1 | Consulta dos indicadores | Uso validado · commit e Verify aprovados | Totais globais, espaços e cinco tags; excluir lixeira; preservar perfis e dados |
+| 2 | Estado e navegação | Uso validado · commit pendente | Carregar/atualizar sem perder rascunhos; abrir espaços, páginas e busca por tag |
+| 3 | Interface do painel | Uso validado · commit pendente | Seguir o protótipo, hierarquia clara e janela compacta; preservar Não organizadas |
+| 4 | Validação e aceite | Em andamento | Testes, uso Windows/WSL, diff e aceite; um commit por implementação pelo responsável |
 
-### Entrega em foco: consulta dos indicadores do acervo
+### Entrega em foco: interface do painel do acervo
+
+- [x] Especificar a tela de entrada dos Cadernos com dados reais, atualização e estado vazio.
+- [x] Executar os nove casos de interface em perfis temporários.
+- [x] Aprovar a especificação e implementar o painel.
+- [x] Renderizar a janela ampla e a largura mínima do aplicativo com dados fictícios.
+- [x] Aprovar o ajuste no teste de edições recentes e executar a suíte completa.
+- [x] Aprovar o novo protótipo e aplicar o refinamento visual.
+- [x] Destacar Voltar ao painel e identificar os controles da lateral.
+- [x] Receber a validação visual do responsável.
+- [ ] Fazer commit e push e confirmar o Verify.
+
+### Histórico: estado e navegação do acervo
+
+- [x] Confirmar o commit e o Verify da consulta dos indicadores.
+- [x] Especificar carregamento, erro, atualização e navegação por espaço, página e tag.
+- [x] Executar os nove casos com a implementação ausente.
+- [x] Receber a aprovação dos nove casos antes da implementação.
+- [x] Conectar os leitores e os fluxos existentes de navegação.
+- [x] Verificar build, formatação e suíte completa com 1.386 casos aprovados.
+- [ ] Revisar o diff e fazer o commit após a validação visual do painel.
+
+### Histórico: consulta dos indicadores do acervo
 
 - [x] Registrar o aceite da Agenda v1 e iniciar o painel do acervo.
 - [x] Mapear tabelas existentes e reaproveitamento da consulta de páginas recentes.
@@ -43,7 +65,7 @@ A Agenda diária, semanal e a retrospectiva estão implementadas, incluindo refl
 - [x] Aprovar os 19 casos e o contrato ILibraryOverviewReader; confirmação explícita do responsável.
 - [x] Implementar a consulta e seu registro no perfil correto, mantendo os 19 casos aprovados intactos.
 - [x] Executar build, formatação e suíte completa; 1.377 aprovados no WSL.
-- [ ] Revisar o diff, conferir riscos e validar a entrega antes do commit pelo responsável.
+- [x] Receber a confirmação do commit e do Verify pelo responsável.
 
 ## Critério de conclusão desta versão
 
