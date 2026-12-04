@@ -11,15 +11,15 @@ Atualizado em **03/12/2026**. Acompanhe o módulo atual, as entregas disponívei
 | Foco | Aparência · diálogo e recursos da janela |
 | Última entrega validada no uso | Janela de Aparência com 12 cores por perfil |
 | Aviso | Em Pendências para revisar, Atual acompanha a tarefa. No fechamento e os totais guardam o registro da semana. |
-| Entrega em revisão | Aparência validada e pronta para commit |
-| Etapa atual | Commit e push pelo responsável |
-| Resultado novo | Os 50 casos de Aparência passaram, incluindo os 11 de interface. |
+| Entrega em revisão | Correção da limpeza do teste da lixeira no Verify |
+| Etapa atual | Correção verificada no WSL · novo Verify Windows pendente |
+| Resultado novo | Os 19 casos focados e a suíte de 1.445 passaram no WSL após o ajuste de limpeza. |
 | Última suíte completa | 1.445 aprovados no WSL, com 224 unitários e 1.221 de integração |
 | Última suíte estável | 1.445 aprovados com a janela de Aparência |
-| CI | Push e Verify do painel do acervo confirmados pelo responsável |
-| Próxima etapa | Fazer o commit de Aparência e conferir o Verify após o push. |
+| CI | O Verify de Aparência falhou na exclusão do perfil de teste da lixeira. A correção aguarda nova execução. |
+| Próxima etapa | Fazer commit e push da correção e conferir o Verify no Windows. |
 | Referência principal | [Janela de Aparência](docs/estudos/124-janela-de-aparencia.md) |
-| Relatório atual | [Janela de Aparência em GREEN](docs/reviews/156-appearance-window-green.md) |
+| Relatório atual | [Limpeza do teste da lixeira](docs/reviews/157-library-trash-preview-cleanup.md) |
 
 Aceite em 19/11: o responsável confirmou “validado” após o checklist final da Agenda. O commit 2 já havia sido confirmado; esse aceite não é tratado como nova confirmação de push/Verify. O desenvolvimento segue com o painel do acervo.
 
@@ -50,7 +50,9 @@ A Agenda diária, semanal e a retrospectiva estão implementadas, incluindo refl
 - [x] Aprovar os 11 casos e ligar o diálogo aos recursos de cor.
 - [x] Validar os 50 casos de Aparência, a suíte completa e as capturas de revisão.
 - [x] Receber o aceite visual do responsável.
-- [ ] Confirmar commit, push e Verify.
+- [x] Receber o resultado do Verify de Aparência. Falhou na limpeza de um teste da lixeira.
+- [x] Aprovar e verificar a limpeza assíncrona no WSL.
+- [ ] Confirmar o novo commit, push e Verify.
 
 ## Histórico: etapas do painel do acervo
 

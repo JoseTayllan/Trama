@@ -19,7 +19,7 @@ public sealed class LibraryTrashWorkflowTests
     [InlineData(LibraryEntryKind.Space)]
     public async Task MoveToTrashAndRestore_PreservesIdsHierarchyStylesTagsAndImages(LibraryEntryKind kind)
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(kind);
 
         Assert.Null(await f.Actions.LoadAsync(f.Page.Id));
@@ -40,7 +40,7 @@ public sealed class LibraryTrashWorkflowTests
     [InlineData(LibraryEntryKind.Space)]
     public async Task CancellingConfirmation_LeavesTheEntireHierarchyActive(LibraryEntryKind kind)
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         var dialog = await f.RequestDeletionAsync(kind);
         Fixture.Invoke(Assert.IsType<Button>(dialog.FindControl<Button>("CancelTrashButton")));
         await Fixture.UntilAsync(() => Task.FromResult(!dialog.IsVisible));
@@ -54,7 +54,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task SpaceDeletionAndRestoration_IncludesAllItsActiveNotebooksAndPages()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(LibraryEntryKind.Space);
 
         Assert.DoesNotContain(await f.Actions.ListSpacesAsync(), item => item.Id == f.Space.Id);
@@ -72,7 +72,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task RestoringNotebook_DoesNotRestoreAPageDeletedBeforeTheNotebook()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(LibraryEntryKind.Page);
         Assert.True(await f.Library.SelectNotebookAsync(f.Book.Id));
         await f.DeleteAsync(LibraryEntryKind.Notebook);
@@ -86,7 +86,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task RestoringSpace_DoesNotRestoreANotebookDeletedBeforeTheSpace()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(LibraryEntryKind.Notebook);
         Assert.True(await f.Library.SelectSpaceAsync(f.Space.Id));
         await f.DeleteAsync(LibraryEntryKind.Space);
@@ -101,7 +101,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task PageRestoration_IsBlockedWhileItsNotebookIsInTheTrash()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(LibraryEntryKind.Page);
         Assert.True(await f.Library.SelectNotebookAsync(f.Book.Id));
         await f.DeleteAsync(LibraryEntryKind.Notebook);
@@ -116,7 +116,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task NotebookRestoration_IsBlockedWhileItsSpaceIsInTheTrash()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(LibraryEntryKind.Notebook);
         Assert.True(await f.Library.SelectSpaceAsync(f.Space.Id));
         await f.DeleteAsync(LibraryEntryKind.Space);
@@ -131,7 +131,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task TrashedPages_AreExcludedFromTextAndExactTagSearches()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(LibraryEntryKind.Space);
 
         Assert.DoesNotContain(await f.Discovery.SearchAsync("Conteúdo único"), item => item.PageId == f.Page.Id);
@@ -143,7 +143,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task CancellingTheUnsavedChangesPrompt_PreservesTheOpenDraftAndItsHistory()
     {
-        using var f = await Fixture.CreateAsync(UnsavedChangesChoice.Cancel);
+        await using var f = await Fixture.CreateAsync(UnsavedChangesChoice.Cancel);
         var prose = f.View.GetVisualDescendants().OfType<NotebookProseEditor>().Single();
         prose.Document.Insert(prose.Text.Length, " rascunho");
         prose.Select(1, 3);
@@ -161,7 +161,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task SavingBeforeDeletion_PreservesTheLatestDraftWhenRestored()
     {
-        using var f = await Fixture.CreateAsync(UnsavedChangesChoice.Save);
+        await using var f = await Fixture.CreateAsync(UnsavedChangesChoice.Save);
         f.Library.Editor.Title = "Rascunho final";
         await f.DeleteAsync(LibraryEntryKind.Space);
         await f.RestoreAsync(f.Space.Title);
@@ -173,7 +173,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task ANewComposition_SeesThePersistedTrashInsteadOfAnInMemoryDeletion()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.DeleteAsync(LibraryEntryKind.Space);
         using var fresh = await DesktopComposition.CreateAsync(f.Data.DirectoryPath);
         var actions = fresh.GetRequiredService<ILibraryActions>();
@@ -187,7 +187,7 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task SavingAStaleSnapshot_CannotResurrectATrashedPage()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         var stale = f.Page;
         await f.DeleteAsync(LibraryEntryKind.Page);
 
@@ -200,20 +200,20 @@ public sealed class LibraryTrashWorkflowTests
     [AvaloniaFact]
     public async Task ExistingStorage_AlreadyPreservesStylesTagsAndImageBytes()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         await f.AssertOriginalPageAsync();
     }
 
     [AvaloniaFact]
     public async Task ExistingHierarchy_AlreadySeparatesNotebooksWithTheSameTitleBySpace()
     {
-        using var f = await Fixture.CreateAsync();
+        await using var f = await Fixture.CreateAsync();
         Assert.Equal(f.Book.Id, Assert.Single(await f.Actions.ListNotebooksAsync(f.Space.Id), item => item.Title == f.Book.Title).Id);
         Assert.Equal(f.OtherBook.Id, Assert.Single(await f.Actions.ListNotebooksAsync(f.OtherSpace.Id)).Id);
         Assert.NotEqual(f.Book.Id, f.OtherBook.Id);
     }
 
-    private sealed class Fixture : IDisposable
+    private sealed class Fixture : IAsyncDisposable
     {
         public required NotebookTestWorkspace Data { get; init; }
         public required ServiceProvider Services { get; init; }
@@ -223,6 +223,7 @@ public sealed class LibraryTrashWorkflowTests
         public required LibraryViewModel Library { get; init; }
         public required LibraryWorkspaceView View { get; init; }
         public required Window Window { get; init; }
+        public required NotebookImagePreview[] InitialPreviews { get; init; }
         public required KnowledgeSpace Space { get; init; }
         public required KnowledgeSpace OtherSpace { get; init; }
         public required NotebookInfo Book { get; init; }
@@ -275,6 +276,7 @@ public sealed class LibraryTrashWorkflowTests
                 Library = library,
                 View = view,
                 Window = window,
+                InitialPreviews = view.GetVisualDescendants().OfType<NotebookImagePreview>().ToArray(),
                 Space = space,
                 OtherSpace = otherSpace,
                 Book = book,
@@ -378,10 +380,23 @@ public sealed class LibraryTrashWorkflowTests
             Dispatcher.UIThread.RunJobs();
         }
 
-        public void Dispose()
+        public async ValueTask DisposeAsync()
         {
+            var previews = InitialPreviews.Concat(View.GetVisualDescendants().OfType<NotebookImagePreview>())
+                .Distinct().ToArray();
             foreach (var dialog in Window.OwnedWindows.ToArray()) dialog.Close();
-            View.DataContext = null; Window.Close(); Services.Dispose(); Data.Dispose();
+            View.DataContext = null;
+            Window.Close();
+            try
+            {
+                await Task.WhenAll(previews.Select(preview => preview.PendingLoads)).WaitAsync(TimeSpan.FromSeconds(10));
+            }
+            finally
+            {
+                Services.Dispose();
+            }
+
+            Data.Dispose();
         }
     }
 }
