@@ -1,0 +1,195 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Trama.Desktop.ViewModels"
+        x:Class="Trama.Desktop.Views.AppearanceDialog" x:DataType="vm:AppearanceEditorViewModel"
+        Title="Aparência" Width="820" Height="510" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource TramaWindowBrush}">
+  <Window.Styles>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Padding" Value="12,7" />
+      <Setter Property="Foreground" Value="{DynamicResource TramaMutedBrush}" />
+    </Style>
+    <Style Selector="TabItem:selected">
+      <Setter Property="Foreground" Value="{DynamicResource TramaAccentBrush}" />
+    </Style>
+    <Style Selector="Border.appearance-swatch">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TramaBorderBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.appearance-color">
+      <Setter Property="Padding" Value="10,5" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="FontFamily" Value="monospace" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.appearance-heading">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="24" TextBlock.Foreground="{DynamicResource TramaTextBrush}">
+    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,14">
+      <Path Width="27" Height="30" Stretch="Uniform" Stroke="{DynamicResource TramaAccentBrush}" StrokeThickness="1.5"
+            Data="M2,3 L11,3 Q14,3 14,6 L14,30 M2,8 L22,8 M2,13 L28,13 M18,3 L18,30 M23,2 L23,21 M11,18 L28,2 M11,23 L28,7" />
+      <TextBlock Text="Aparência" FontSize="25" FontWeight="SemiBold" VerticalAlignment="Center" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="1.05*,*" ColumnSpacing="22" IsEnabled="{Binding !IsBusy}">
+      <TabControl x:Name="AppearanceTabs">
+        <TabItem Header="Básico">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="8" Margin="0,12,8,4">
+              <TextBlock Text="Cores do aplicativo" Classes="appearance-heading" Margin="0,0,0,3" />
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceBackgroundSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Fundo" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceBackgroundInput" Tag="Background" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Fundo" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceSurfaceSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Cartões" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceSurfaceInput" Tag="Surface" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Cartões" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceTextSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Texto" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceTextInput" Tag="Text" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Texto" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceAccentSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Destaque" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceAccentInput" Tag="Accent" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Destaque" Classes="trama-input appearance-color" />
+              </Grid>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Avançado">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="7" Margin="0,12,8,4">
+              <TextBlock Text="Interface" Classes="appearance-heading" />
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceSidebarSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Lateral" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceSidebarInput" Tag="Sidebar" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Lateral" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceInputSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Campos" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceInputInput" Tag="Input" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Campos" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceBorderSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Bordas" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceBorderInput" Tag="Border" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Bordas" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceSecondaryTextSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Texto secundário" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceSecondaryTextInput" Tag="SecondaryText" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Texto secundário" Classes="trama-input appearance-color" />
+              </Grid>
+              <TextBlock Text="Cadernos e avisos" Classes="appearance-heading" Margin="0,5,0,0" />
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceNotebookPaperSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Papel do caderno" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceNotebookPaperInput" Tag="NotebookPaper" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Papel do caderno" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceNotebookMarginSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Margem do caderno" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceNotebookMarginInput" Tag="NotebookMargin" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Margem do caderno" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceSuccessSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Sucesso" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceSuccessInput" Tag="Success" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Sucesso" Classes="trama-input appearance-color" />
+              </Grid>
+              <Grid ColumnDefinitions="Auto,*,112" ColumnSpacing="10">
+                <Border x:Name="AppearanceErrorSwatch" Classes="appearance-swatch" />
+                <TextBlock Grid.Column="1" Text="Erro" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBox Grid.Column="2" x:Name="AppearanceErrorInput" Tag="Error" TextChanging="ColorChanged" MaxLength="7"
+                         AutomationProperties.Name="Erro" Classes="trama-input appearance-color" />
+              </Grid>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="10" Margin="0,13,0,0">
+          <TextBlock Text="Prévia" Classes="appearance-heading" />
+          <Border x:Name="AppearancePreview" Background="{DynamicResource TramaWindowBrush}"
+                  BorderBrush="{DynamicResource TramaBorderBrush}" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+            <StackPanel Spacing="0" TextBlock.Foreground="{DynamicResource TramaTextBrush}">
+              <Border Background="{DynamicResource TramaSidebarBrush}" Padding="14,9">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <TextBlock Text="Trama" FontWeight="Bold" VerticalAlignment="Center" />
+                  <Border Background="{DynamicResource TramaAccentSoftBrush}" CornerRadius="6" Padding="8,4">
+                    <TextBlock Text="Cadernos" Foreground="{DynamicResource TramaAccentBrush}" FontSize="12" />
+                  </Border>
+                </StackPanel>
+              </Border>
+              <StackPanel Margin="12" Spacing="10">
+                <Border Background="{DynamicResource TramaInputBrush}" BorderBrush="{DynamicResource TramaBorderBrush}"
+                        BorderThickness="1" CornerRadius="7" Padding="9,6">
+                  <TextBlock Text="Buscar no acervo…" Foreground="{DynamicResource TramaMutedBrush}" FontSize="12" />
+                </Border>
+                <Border Background="{DynamicResource TramaSurfaceBrush}" BorderBrush="{DynamicResource TramaBorderBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="12">
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="Edições recentes" FontWeight="SemiBold" />
+                    <TextBlock Text="Fundamentos de C#" Foreground="{DynamicResource TramaMutedBrush}" FontSize="12" />
+                    <Border HorizontalAlignment="Left" Background="{DynamicResource TramaAccentBrush}" CornerRadius="6" Padding="10,6">
+                      <TextBlock Text="Abrir página" Foreground="{DynamicResource TramaOnAccentBrush}" FontWeight="SemiBold" FontSize="12" />
+                    </Border>
+                  </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource TramaNotebookPaperBrush}" BorderBrush="{DynamicResource TramaNotebookMarginBrush}"
+                        BorderThickness="3,0,0,0" CornerRadius="6" Padding="12,10">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="Página de estudo" FontWeight="SemiBold" />
+                    <TextBlock Text="Uma anotação no caderno." Foreground="{DynamicResource TramaMutedBrush}" FontSize="12" />
+                  </StackPanel>
+                </Border>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <TextBlock Text="Salvo" Foreground="{DynamicResource TramaPositiveBrush}" FontSize="12" />
+                  <TextBlock Text="Ajuste necessário" Foreground="{DynamicResource TramaErrorBrush}" FontSize="12" />
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <TextBlock Grid.Row="2" Text="{Binding ErrorMessage}" TextWrapping="Wrap" MinHeight="22" Margin="0,8,0,0"
+               Foreground="{DynamicResource TramaErrorBrush}" />
+    <Border Grid.Row="3" BorderBrush="{DynamicResource TramaBorderBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <Button x:Name="AppearanceResetButton" Content="Restaurar padrão" Classes="notebook-tool"
+                Click="RestoreClicked" IsEnabled="{Binding !IsBusy}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button x:Name="AppearanceCancelButton" Content="Cancelar" Classes="notebook-tool" IsCancel="True"
+                  Click="CancelClicked" IsEnabled="{Binding !IsBusy}" />
+          <Button x:Name="AppearanceApplyButton" Content="Aplicar" Classes="trama-primary"
+                  Click="ApplyClicked" IsEnabled="{Binding CanApply}" Padding="20,10" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

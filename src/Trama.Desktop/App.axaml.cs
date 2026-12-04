@@ -37,6 +37,8 @@ public sealed partial class App : Avalonia.Application
                     }
 
                     _services = services;
+                    await window.LoadAppearanceAsync(new LocalAppearancePreferences(directory));
+                    if (_shutdown.IsCancellationRequested) return;
                     var library = services.GetRequiredService<LibraryViewModel>();
                     await library.InitializeAsync();
                     if (_shutdown.IsCancellationRequested) return;

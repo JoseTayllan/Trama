@@ -12,6 +12,7 @@
     <StreamGeometry x:Key="NotebookIcon">M7,3 L20,3 20,21 7,21 Z M9,3 L9,21 M3,6 L7,6 M3,10 L7,10 M3,14 L7,14 M3,18 L7,18</StreamGeometry>
     <StreamGeometry x:Key="CalendarIcon">M3,6 L21,6 21,21 3,21 Z M7,3 L7,9 M17,3 L17,9 M3,11 L21,11 M8,15 L11,15 M8,18 L15,18</StreamGeometry>
     <StreamGeometry x:Key="DatabaseIcon">M3,6 C3,1 21,1 21,6 C21,11 3,11 3,6 Z M3,6 L3,18 C3,23 21,23 21,18 L21,6 M3,12 C3,17 21,17 21,12</StreamGeometry>
+    <StreamGeometry x:Key="AppearanceIcon">M4,5 H20 M4,12 H20 M4,19 H20 M8,3 V7 M15,10 V14 M11,17 V21</StreamGeometry>
     <StreamGeometry x:Key="BackupIcon">M20,9 A9,9 0 1 0 20,17 M20,3 L20,9 14,9</StreamGeometry>
     <StreamGeometry x:Key="DocumentIcon">M5,2 L14,2 20,8 20,22 5,22 Z M14,2 L14,8 20,8 M9,12 L16,12 M9,16 L16,16</StreamGeometry>
     <StreamGeometry x:Key="ChevronIcon">M8,4 L16,12 8,20</StreamGeometry>
@@ -21,6 +22,12 @@
     </LinearGradientBrush>
   </Window.Resources>
   <Window.Styles>
+    <Style Selector="Window.compact-home TextBlock.appearance-navigation-label">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Window.compact-home TextBlock.profile-location">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
     <Style Selector="Path.home-icon">
       <Setter Property="Width" Value="21" /><Setter Property="Height" Value="21" />
       <Setter Property="Stretch" Value="Uniform" /><Setter Property="StrokeThickness" Value="1.6" />
@@ -103,9 +110,16 @@
         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
           <Border IsVisible="{Binding HasLibrary}" BorderBrush="{DynamicResource TramaBorderBrush}" BorderThickness="1"
                   CornerRadius="16" Padding="12,5" ToolTip.Tip="{Binding DataDirectory}">
-            <StackPanel Orientation="Horizontal" Spacing="8"><Path Classes="home-icon" Width="16" Height="16" Data="{StaticResource DatabaseIcon}" /><TextBlock Text="Local · offline" Foreground="{DynamicResource TramaMutedBrush}" FontSize="12" VerticalAlignment="Center" /></StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8"><Path Classes="home-icon" Width="16" Height="16" Data="{StaticResource DatabaseIcon}" /><TextBlock Text="Local · offline" Classes="profile-location" Foreground="{DynamicResource TramaMutedBrush}" FontSize="12" VerticalAlignment="Center" /></StackPanel>
           </Border>
           <Border Width="1" Height="22" Background="{DynamicResource TramaBorderBrush}" VerticalAlignment="Center" />
+          <Button x:Name="OpenAppearanceButton" Classes="module-nav" Click="OpenAppearanceClicked"
+                  IsEnabled="{Binding HasLibrary}" ToolTip.Tip="Aparência" AutomationProperties.Name="Aparência">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Classes="home-icon" Data="{StaticResource AppearanceIcon}" />
+              <TextBlock Text="Aparência" Classes="appearance-navigation-label" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
           <Button x:Name="OpenBackupButton" Classes="module-nav" Click="OpenBackupClicked"
                   IsEnabled="{Binding HasBackup}" ToolTip.Tip="Backup e restauração do perfil local" AutomationProperties.Name="Backup e restauração">
             <StackPanel Orientation="Horizontal" Spacing="9"><Path Classes="home-icon" Data="{StaticResource BackupIcon}" /><TextBlock Text="Backup" VerticalAlignment="Center" /></StackPanel>

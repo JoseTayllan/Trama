@@ -8,18 +8,18 @@ Atualizado em **03/12/2026**. Acompanhe o módulo atual, as entregas disponívei
 
 | Item | Estado |
 | --- | --- |
-| Foco | Painel do acervo · interface |
-| Última entrega validada no uso | Painel do acervo e retorno pela ação Voltar ao painel |
+| Foco | Aparência · diálogo e recursos da janela |
+| Última entrega validada no uso | Janela de Aparência com 12 cores por perfil |
 | Aviso | Em Pendências para revisar, Atual acompanha a tarefa. No fechamento e os totais guardam o registro da semana. |
-| Entrega em revisão | Painel do acervo validado e pronto para commit |
+| Entrega em revisão | Aparência validada e pronta para commit |
 | Etapa atual | Commit e push pelo responsável |
-| Resultado novo | A validação visual foi confirmada. Os 1.395 testes passaram no WSL. |
-| Última suíte completa | 1.395 aprovados no WSL, com 224 unitários e 1.171 de integração |
-| Última suíte estável | 1.395 aprovados com o painel do acervo |
-| CI | Commit do leitor de indicadores validado e Verify aprovado pelo responsável em 25/11 |
-| Próxima etapa | Fazer o commit e push do painel e conferir o Verify. |
-| Referência principal | [Interface do painel do acervo](docs/estudos/121-painel-acervo-interface.md) |
-| Relatório atual | [Interface do acervo](docs/reviews/148-library-overview-visual-refinement.md) |
+| Resultado novo | Os 50 casos de Aparência passaram, incluindo os 11 de interface. |
+| Última suíte completa | 1.445 aprovados no WSL, com 224 unitários e 1.221 de integração |
+| Última suíte estável | 1.445 aprovados com a janela de Aparência |
+| CI | Push e Verify do painel do acervo confirmados pelo responsável |
+| Próxima etapa | Fazer o commit de Aparência e conferir o Verify após o push. |
+| Referência principal | [Janela de Aparência](docs/estudos/124-janela-de-aparencia.md) |
+| Relatório atual | [Janela de Aparência em GREEN](docs/reviews/156-appearance-window-green.md) |
 
 Aceite em 19/11: o responsável confirmou “validado” após o checklist final da Agenda. O commit 2 já havia sido confirmado; esse aceite não é tratado como nova confirmação de push/Verify. O desenvolvimento segue com o painel do acervo.
 
@@ -29,12 +29,39 @@ A Agenda diária, semanal e a retrospectiva estão implementadas, incluindo refl
 
 | Ordem | Entrega | Estado | Critério para encerrar |
 | --- | --- | --- | --- |
-| 1 | Consulta dos indicadores | Uso validado · commit e Verify aprovados | Totais globais, espaços e cinco tags; excluir lixeira; preservar perfis e dados |
-| 2 | Estado e navegação | Uso validado · commit pendente | Carregar/atualizar sem perder rascunhos; abrir espaços, páginas e busca por tag |
-| 3 | Interface do painel | Uso validado · commit pendente | Seguir o protótipo, hierarquia clara e janela compacta; preservar Não organizadas |
-| 4 | Validação e aceite | Em andamento | Testes, uso Windows/WSL, diff e aceite; um commit por implementação pelo responsável |
+| 1 | Preferências da paleta | Básico e avançado implementados · diff em revisão | Persistir por perfil, ler ao reabrir e recuperar o padrão |
+| 2 | Estado da edição e prévia | Implementado · diff em revisão | Editar cores básicas e avançadas, aplicar, cancelar e pré-visualizar o padrão |
+| 3 | Tela de Aparência e integração | Uso validado · commit pendente | Integrar à janela e aos recursos de cor existentes |
+| 4 | Validação e aceite | Em andamento | Conferir contraste, reinício, perfis, layout e Verify |
 
-### Entrega em foco: interface do painel do acervo
+### Entrega em foco: preferências da paleta
+
+- [x] Confirmar push e Verify do painel do acervo.
+- [x] Definir o contrato e executar os 12 casos iniciais da persistência.
+- [x] Aprovar o contrato e os 12 casos e implementar o armazenamento por perfil.
+- [x] Aprovar o protótipo básico.
+- [x] Especificar as opções avançadas com leitura de paletas de quatro cores.
+- [x] Aprovar os 15 casos e implementar a persistência das opções avançadas.
+- [x] Validar 27 casos de Aparência e a suíte completa no WSL.
+- [x] Preparar os testes da prévia e dos fluxos de Aplicar, Cancelar e Restaurar padrão.
+- [x] Aprovar os 12 casos e implementar o comportamento do editor.
+- [x] Validar os 39 casos de Aparência e a suíte completa.
+- [x] Executar os 11 casos da janela e da aplicação de cores.
+- [x] Aprovar os 11 casos e ligar o diálogo aos recursos de cor.
+- [x] Validar os 50 casos de Aparência, a suíte completa e as capturas de revisão.
+- [x] Receber o aceite visual do responsável.
+- [ ] Confirmar commit, push e Verify.
+
+## Histórico: etapas do painel do acervo
+
+| Ordem | Entrega | Estado | Critério para encerrar |
+| --- | --- | --- | --- |
+| 1 | Consulta dos indicadores | Uso validado · commit e Verify aprovados | Totais globais, espaços e cinco tags; excluir lixeira; preservar perfis e dados |
+| 2 | Estado e navegação | Uso validado · commit e Verify aprovados | Carregar/atualizar sem perder rascunhos; abrir espaços, páginas e busca por tag |
+| 3 | Interface do painel | Uso validado · commit e Verify aprovados | Seguir o protótipo, hierarquia clara e janela compacta; preservar Não organizadas |
+| 4 | Validação e aceite | Concluído · uso validado e Verify aprovado | Testes, uso Windows/WSL, diff e aceite; um commit por implementação pelo responsável |
+
+### Histórico: interface do painel do acervo
 
 - [x] Especificar a tela de entrada dos Cadernos com dados reais, atualização e estado vazio.
 - [x] Executar os nove casos de interface em perfis temporários.
@@ -44,7 +71,7 @@ A Agenda diária, semanal e a retrospectiva estão implementadas, incluindo refl
 - [x] Aprovar o novo protótipo e aplicar o refinamento visual.
 - [x] Destacar Voltar ao painel e identificar os controles da lateral.
 - [x] Receber a validação visual do responsável.
-- [ ] Fazer commit e push e confirmar o Verify.
+- [x] Confirmar commit, push e Verify do painel do acervo.
 
 ### Histórico: estado e navegação do acervo
 
@@ -54,7 +81,7 @@ A Agenda diária, semanal e a retrospectiva estão implementadas, incluindo refl
 - [x] Receber a aprovação dos nove casos antes da implementação.
 - [x] Conectar os leitores e os fluxos existentes de navegação.
 - [x] Verificar build, formatação e suíte completa com 1.386 casos aprovados.
-- [ ] Revisar o diff e fazer o commit após a validação visual do painel.
+- [x] Confirmar o commit do painel após a validação visual.
 
 ### Histórico: consulta dos indicadores do acervo
 
@@ -306,7 +333,7 @@ Esses critérios se referem à primeira versão da Agenda. O histórico de aceit
 | Agenda avançada | Recorrência, lembretes e integrações externas após a semana básica |
 | Anotações avançadas | Modelos de estudo, checklist, sublistas e relações entre páginas |
 | Painel do acervo | Consulta implementada e em revisão; navegação e interface na sequência |
-| Personalização | Editor de paletas com prévia e restauração do padrão |
+| Personalização | Em andamento. Preferências por perfil, prévia e restauração do padrão |
 | Marco de voz | Avaliar hardware, chat local, transcrição em português, síntese e interrupção |
 | Resumo do dia | Agenda, clima e notícias com fontes, horários e estado offline |
 | Finanças | Precisão decimal, categorias, vencimentos e histórico |

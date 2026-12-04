@@ -10,6 +10,9 @@ Os procedimentos de ambiente e distribuição ficam separados na [central de ope
 
 | Ordem | Material | O que estudar |
 | --- | --- | --- |
+| 124 | [Janela de Aparência](124-janela-de-aparencia.md) | Diálogo, recursos dinâmicos e isolamento por perfil |
+| 123 | [Editor de Aparência](123-editor-de-aparencia.md) | Rascunho, prévia, persistência e falhas de aplicação |
+| 122 | [Preferências de Aparência](122-preferencias-de-aparencia.md) | Arquivo por perfil, gravação por substituição e recuperação do padrão |
 | 121 | [Interface do painel do acervo](121-painel-acervo-interface.md) | Entrada em Cadernos, atalhos e adaptação à largura da janela |
 | 120 | [Estado e navegação do painel](120-painel-acervo-navegacao.md) | Atualização dos indicadores, atalhos e proteção de rascunhos |
 | 119 | [Painel do acervo: consulta implementada](119-painel-acervo-consulta-implementada.md) | SQLite somente leitura, transação consistente, agregações e 1.377 testes aprovados |
